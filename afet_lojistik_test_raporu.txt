@@ -1,0 +1,111 @@
+===============================================================================================
+AFET LOJİSTİK SİSTEMİ - KAPSAMLI TEST VE KIYASLAMA RAPORU (STANDALONE V2)
+Tarih: 2026-05-24 17:54:43
+===============================================================================================
+
+===============================================================================================
+🔬 TEST SENARYOSU: SENARYO 1: DAĞINIK ACİLİYET
+===============================================================================================
+                   Model  Süre (sn)  Bellek (MB)  Mesafe (km)  Öncelik Skoru  Verim (Puan/km)  Kalan Talep
+             Greedy Filo     0.0005         0.00        29.81           14.7            0.493            5
+Hibrit Filo (KMeans+PPO)     0.2984         0.35        29.38           11.0            0.374            4
+                 Saf PPO     3.0552        29.61         2.08            2.7            1.297            3
+
+===============================================================================================
+🔬 TEST SENARYOSU: SENARYO 2: KAPASİTE DARBOĞAZI
+===============================================================================================
+                   Model  Süre (sn)  Bellek (MB)  Mesafe (km)  Öncelik Skoru  Verim (Puan/km)  Kalan Talep
+             Greedy Filo     0.0001         0.00         2.12            8.5            4.012            1
+Hibrit Filo (KMeans+PPO)     0.1188         0.19         2.83            8.5            3.009            1
+                 Saf PPO     0.1126         0.20         2.83            8.5            3.009            1
+
+===============================================================================================
+🔬 TEST SENARYOSU: SENARYO 3: GREEDY TUZAĞI
+===============================================================================================
+                   Model  Süre (sn)  Bellek (MB)  Mesafe (km)  Öncelik Skoru  Verim (Puan/km)  Kalan Talep
+             Greedy Filo     0.0004         0.00         1.69           21.5           12.744            1
+Hibrit Filo (KMeans+PPO)     0.1879         0.18         2.37           21.5            9.077            1
+                 Saf PPO     0.0938         0.20       158.20           13.6            0.086            5
+
+===============================================================================================
+🔬 TEST SENARYOSU: SENARYO 4: BÜYÜK ÖLÇEKLİ KARIŞIKLIK
+===============================================================================================
+                   Model  Süre (sn)  Bellek (MB)  Mesafe (km)  Öncelik Skoru  Verim (Puan/km)  Kalan Talep
+             Greedy Filo     0.0038         0.00       206.33           49.5            0.240           54
+Hibrit Filo (KMeans+PPO)     3.2086         0.38       146.18           36.9            0.252           54
+                 Saf PPO     0.1068         0.22       133.71           22.8            0.171           56
+
+===============================================================================================
+🔬 TEST SENARYOSU: SENARYO 5: GERÇEKÇİ TUZAK
+===============================================================================================
+                   Model  Süre (sn)  Bellek (MB)  Mesafe (km)  Öncelik Skoru  Verim (Puan/km)  Kalan Talep
+             Greedy Filo     0.0002         0.00         1.88           15.0            7.974            1
+Hibrit Filo (KMeans+PPO)     0.1146         0.18         2.09           15.0            7.188            1
+                 Saf PPO     0.1577         0.19       128.47           17.0            0.132            1
+
+===============================================================================================
+🔬 TEST SENARYOSU: SENARYO 7: ANTİ-GREEDY AKILLI TUZAK (Dinamik Kapasite: 194.8)
+===============================================================================================
+                   Model  Süre (sn)  Bellek (MB)  Mesafe (km)  Öncelik Skoru  Verim (Puan/km)  Kalan Talep
+             Greedy Filo     0.0032         0.01       195.66          136.1            0.696           26
+Hibrit Filo (KMeans+PPO)     0.3224         0.19       122.58          143.2            1.168           31
+                 Saf PPO     0.3819         0.21       189.47           54.1            0.286           18
+
+===============================================================================================
+📄 DETAYLI ROTA DÖKÜMÜ (SENARYO 7: ANTİ-GREEDY AKILLI TUZAK (Dinamik Kapasite: 194.8))
+===============================================================================================
+
+[GREEDY FILO ROTASI]
+   1. Adım -> Talep ID: 6013 | Miktar: 6 | Araç: #1
+   2. Adım -> Talep ID: 6014 | Miktar: 7 | Araç: #1
+   3. Adım -> Talep ID: 6001 | Miktar: 5 | Araç: #1
+   4. Adım -> Talep ID: 6025 | Miktar: 7 | Araç: #1
+   5. Adım -> Talep ID: 7006 | Miktar: 24 | Araç: #1
+   6. Adım -> Talep ID: 7003 | Miktar: 22 | Araç: #1
+   7. Adım -> Talep ID: 7007 | Miktar: 21 | Araç: #1
+   8. Adım -> Talep ID: 7002 | Miktar: 30 | Araç: #1
+   9. Adım -> Talep ID: 7004 | Miktar: 28 | Araç: #1
+   10. Adım -> Talep ID: 7005 | Miktar: 21 | Araç: #1
+   11. Adım -> Talep ID: 6006 | Miktar: 5 | Araç: #1
+   12. Adım -> Talep ID: 6017 | Miktar: 15 | Araç: #1
+
+[HIBRIT FILO (KMEANS+PPO) ROTASI]
+   1. Adım -> Talep ID: 7004 | Miktar: 28 | Araç: #1 | Küme: 1
+   2. Adım -> Talep ID: 7003 | Miktar: 22 | Araç: #1 | Küme: 1
+   3. Adım -> Talep ID: 7006 | Miktar: 24 | Araç: #1 | Küme: 1
+   4. Adım -> Talep ID: 7001 | Miktar: 28 | Araç: #1 | Küme: 1
+   5. Adım -> Talep ID: 7005 | Miktar: 21 | Araç: #1 | Küme: 1
+   6. Adım -> Talep ID: 7007 | Miktar: 21 | Araç: #1 | Küme: 1
+   7. Adım -> Talep ID: 7002 | Miktar: 30 | Araç: #1 | Küme: 1
+
+[SAF PPO ROTASI]
+   1. Adım -> Talep ID: 7004 | Miktar: 28 | Araç: #1
+   2. Adım -> Talep ID: 6001 | Miktar: 5 | Araç: #1
+   3. Adım -> Talep ID: 6017 | Miktar: 15 | Araç: #1
+   4. Adım -> Talep ID: 6006 | Miktar: 5 | Araç: #1
+   5. Adım -> Talep ID: 6014 | Miktar: 7 | Araç: #1
+   6. Adım -> Talep ID: 6013 | Miktar: 6 | Araç: #1
+   7. Adım -> Talep ID: 6021 | Miktar: 15 | Araç: #1
+   8. Adım -> Talep ID: 6018 | Miktar: 5 | Araç: #1
+   9. Adım -> Talep ID: 6025 | Miktar: 7 | Araç: #1
+   10. Adım -> Talep ID: 6008 | Miktar: 6 | Araç: #1
+   11. Adım -> Talep ID: 6027 | Miktar: 9 | Araç: #1
+   12. Adım -> Talep ID: 6024 | Miktar: 13 | Araç: #1
+   13. Adım -> Talep ID: 6005 | Miktar: 13 | Araç: #1
+   14. Adım -> Talep ID: 6023 | Miktar: 14 | Araç: #1
+   15. Adım -> Talep ID: 6011 | Miktar: 10 | Araç: #1
+   16. Adım -> Talep ID: 6030 | Miktar: 5 | Araç: #1
+   17. Adım -> Talep ID: 6026 | Miktar: 6 | Araç: #1
+   18. Adım -> Talep ID: 6009 | Miktar: 9 | Araç: #1
+   19. Adım -> Talep ID: 6028 | Miktar: 6 | Araç: #1
+   20. Adım -> Talep ID: 6020 | Miktar: 10 | Araç: #1
+
+===============================================================================================
+🔬 TEST SENARYOSU: SENARYO 8: BÜYÜK ÖLÇEKLİ KÜMELEME STRES TESTİ (500 DÜĞÜM)
+===============================================================================================
+                   Model  Süre (sn)  Bellek (MB)  Mesafe (km)  Öncelik Skoru  Verim (Puan/km)  Kalan Talep
+             Greedy Filo     1.0303         0.12     13341.88         3170.1            0.238            0
+Hibrit Filo (KMeans+PPO)     6.4806         0.49     14381.83         3170.1            0.220            0
+                 Saf PPO     0.3517         0.46       355.74           36.3            0.102          494
+
+✅ TÜM TESTLER TAMAMLANDI. Çıktılar 'afet_lojistik_test_raporu.txt' dosyasına kaydedildi.
